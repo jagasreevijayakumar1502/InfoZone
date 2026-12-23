@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoZone | University Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">INFO<span>ZONE</span></div>
+        <span class="tagline">One Campus. Every Update.</span>
+    </header>
+
+    <main id="app">
+
+        <!-- HOME PAGE -->
+        <section id="homePage" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">UNIVERSITY INFORMATION PORTAL</span>
+                    <h1>Everything happening<br>on your campus.</h1>
+                    <p>Stay connected with announcements, events, academic materials and important university updates — all in one place.</p>
+                    <div class="role-buttons">
+                        <button onclick="showAuth('student','login')">Student Login</button>
+                        <button class="outline" onclick="showAuth('teacher','login')">Teacher Login</button>
+                    </div>
+                    <p class="signup-text">New to InfoZone? <a href="#" onclick="showAuth('student','signup')">Create an account</a></p>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-card">
+                        <div class="visual-icon">📢</div>
+                        <h3>Campus Updates</h3>
+                        <p>Never miss an important announcement.</p>
+                    </div>
+                    <div class="visual-card second">
+                        <div class="visual-icon">📚</div>
+                        <h3>Digital Resources</h3>
+                        <p>Learning materials at your fingertips.</p>
+                    </div>
+                    <div class="visual-card third">
+                        <div class="visual-icon">📅</div>
+                        <h3>Upcoming Events</h3>
+                        <p>Be part of what's happening.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTHENTICATION -->
+        <section id="authPage" class="page">
+            <div class="auth-card">
+                <button class="back-btn" onclick="showPage('homePage')">← Back</button>
+                <h2 id="authTitle">Welcome Back</h2>
+                <p id="authSubtitle">Login to your InfoZone account</p>
+
+                <form id="authForm">
+                    <div id="nameField" class="field hidden">
+                        <label>Full Name</label>
+                        <input id="name" placeholder="Enter your full name">
+                    </div>
+
+                    <div id="regField" class="field hidden">
+                        <label>Registration Number</label>
+                        <input id="regNo" placeholder="Enter registration number">
+                    </div>
+
+                    <div id="deptField" class="field hidden">
+                        <label>Department</label>
+                        <input id="department" placeholder="Enter your department">
+                    </div>
+
+                    <div class="field">
+                        <label>Email Address</label>
+                        <input id="email" type="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Password</label>
+                        <input id="password" type="password" placeholder="Enter password" required>
+                    </div>
+
+                    <div id="confirmField" class="field hidden">
+                        <label>Confirm Password</label>
+                        <input id="confirmPassword" type="password" placeholder="Confirm password">
+                    </div>
+
+                    <button class="primary-btn" id="authSubmit" type="submit">Login</button>
+                </form>
+
+                <p class="switch-text" id="switchText"></p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page">
+            <div class="dashboard-layout">
+                <aside class="sidebar">
+                    <div class="side-brand">INFO<span>ZONE</span></div>
+                    <p class="side-label">MENU</p>
+                    <button onclick="showSection('overview')" class="nav-item selected">▦ Overview</button>
+                    <button onclick="showSection('announcements')" class="nav-item">◉ Announcements</button>
+                    <button onclick="showSection('events')" class="nav-item">▣ Events</button>
+                    <button onclick="showSection('materials')" class="nav-item">▤ Study Materials</button>
+                    <button id="createNav" onclick="showSection('create')" class="nav-item hidden">＋ Create Content</button>
+                    <button id="analyticsNav" onclick="showSection('analytics')" class="nav-item hidden">◷ Analytics</button>
+                    <div class="sidebar-bottom">
+                        <p id="userRole"></p>
+                        <button onclick="logout()" class="logout-btn">↪ Logout</button>
+                    </div>
+                </aside>
+
+                <div class="dashboard-main">
+                    <div class="topbar">
+                        <div>
+                            <h2 id="welcomeText">Welcome!</h2>
+                            <p>Your university, all in one place.</p>
+                        </div>
+                        <div class="profile-icon" id="profileIcon">S</div>
+                    </div>
+
+                    <div id="overview" class="content-section">
+                        <div class="welcome-banner">
+                            <div>
+                                <span>YOUR CAMPUS AT A GLANCE</span>
+                                <h2>Stay informed. Stay involved.</h2>
+                                <p>Discover the latest updates from your university.</p>
+                            </div>
+                            <span class="banner-icon">🎓</span>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card"><span>📢</span><h2 id="announcementCount">0</h2><p>Announcements</p></div>
+                            <div class="stat-card"><span>📅</span><h2 id="eventCount">0</h2><p>Upcoming Events</p></div>
+                            <div class="stat-card"><span>📚</span><h2 id="materialCount">0</h2><p>Study Materials</p></div>
+                            <div class="stat-card"><span>👁️</span><h2 id="totalViews">0</h2><p>Total Views</p></div>
+                        </div>
+
+                        <div class="section-heading">
+                            <h3>Latest Announcements</h3>
+                            <button onclick="showSection('announcements')">View all →</button>
+                        </div>
+                        <div id="recentAnnouncements" class="content-grid"></div>
+                    </div>
+
+                    <div id="announcements" class="content-section hidden">
+                        <h2>Announcements</h2>
+                        <p class="muted">Important university updates.</p>
+                        <div id="announcementList" class="content-grid"></div>
+                    </div>
+
+                    <div id="events" class="content-section hidden">
+                        <h2>Campus Events</h2>
+                        <p class="muted">Explore what's happening around campus.</p>
+                        <div id="eventList" class="content-grid"></div>
+                    </div>
+
+                    <div id="materials" class="content-section hidden">
+                        <h2>Digital Resource Library</h2>
+                        <p class="muted">Access your academic materials.</p>
+                        <div id="materialList" class="content-grid"></div>
+                    </div>
+
+                    <div id="create" class="content-section hidden">
+                        <h2>Create New Content</h2>
+                        <p class="muted">Share information with your university.</p>
+                        <div class="form-card">
+                            <label>Content Type</label>
+                            <select id="contentType" onchange="updateCreateForm()">
+                                <option value="announcement">Announcement</option>
+                                <option value="event">Event</option>
+                                <option value="material">Study Material</option>
+                            </select>
+                            <div id="dynamicFields"></div>
+                            <button class="primary-btn" onclick="publishContent()">Publish</button>
+                        </div>
+                    </div>
+
+                    <div id="analytics" class="content-section hidden">
+                        <h2>Content Analytics</h2>
+                        <p class="muted">Understand how students engage with your content.</p>
+                        <div id="analyticsList" class="content-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
